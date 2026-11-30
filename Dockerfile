@@ -5,7 +5,6 @@ COPY builds/pandoravault /var/www/pandoravault.com/home
 COPY builds/bazzuca-media /var/www/bazzuca.media/home
 COPY builds/proxypay /var/www/proxypay.online/home
 COPY builds/fortuno /var/www/fortuno.online/home
-COPY builds/jogodaeleicao /var/www/jogodaeleicao.com/home
 COPY builds/ambrosio /var/www/ambrosioai.site/home
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf

@@ -17,8 +17,8 @@ A Emagine é um ecossistema de microserviços composto por APIs .NET 8, pacotes 
 
 - **Repositório:** https://github.com/emaginebr/emagine-deploy
 - **Linguagem:** TypeScript / Docker / Nginx
-- **Última atualização:** 2026-11-27
-- **Descrição:** Sistema de deploy multi-site via Docker. Serve 7 aplicações web através de um único container Nginx Alpine com SSL e virtual hosting. O emagine.com.br e o Headlamp rodam no cluster Kubernetes (`deploy/k8s/`).
+- **Última atualização:** 2026-11-30
+- **Descrição:** Sistema de deploy multi-site via Docker. Serve 6 aplicações web através de um único container Nginx Alpine com SSL e virtual hosting. O emagine.com.br e o Headlamp rodam no cluster Kubernetes (`deploy/k8s/`).
 
 ### Domínios Hospedados
 | Domínio | Projeto |
@@ -30,7 +30,6 @@ A Emagine é um ecossistema de microserviços composto por APIs .NET 8, pacotes 
 | bazzuca.media | Bazzuca Media |
 | proxypay.online | ProxyPay |
 | fortuno.online | Fortuno |
-| jogodaeleicao.com | Jogo da Eleição |
 | ambrosioai.site | Ambrosio |
 
 ### APIs Expostas via Proxy Reverso
@@ -39,7 +38,6 @@ A Emagine é um ecossistema de microserviços composto por APIs .NET 8, pacotes 
 | monexup.com/api/ | monexup-api | 80 |
 | proxypay.online/api/ | proxypay-api | 80 |
 | fortuno.online/api/ | fortuno-api | 80 |
-| jogodaeleicao.com/api/ | jogoeleicao-api | 80 |
 | ambrosioai.site/api/ | ambrosio-api | 8080 |
 | ambrosioai.site/mcp, /auth/, /.well-known/oauth-* | ambrosio-mcp | 8080 |
 

@@ -14,13 +14,12 @@ flowchart TD
             Nginx["🔷 Nginx Alpine\n(emagine-app1)\nPorts: 80 / 443"]
         end
 
-        subgraph Sites["Static Sites (7 domains)"]
+        subgraph Sites["Static Sites (6 domains)"]
             MonexUp["monexup.com"]
             PandoraVault["pandoravault.com"]
             Bazzuca["bazzuca.media"]
             ProxyPay["proxypay.online"]
             Fortuno["fortuno.online"]
-            JogoEleicao["jogodaeleicao.com"]
             Ambrosio["ambrosioai.site"]
         end
 
@@ -28,7 +27,6 @@ flowchart TD
             MonexUpAPI["monexup-api"]
             ProxyPayAPI["proxypay-api"]
             FortunoAPI["fortuno-api"]
-            JogoAPI["jogoeleicao-api"]
             AmbrosioAPI["ambrosio-api"]
             AmbrosioMCP["ambrosio-mcp"]
         end
@@ -59,7 +57,6 @@ flowchart TD
     Nginx -->|monexup.com/api/| MonexUpAPI
     Nginx -->|proxypay.online/api/| ProxyPayAPI
     Nginx -->|fortuno.online/api/| FortunoAPI
-    Nginx -->|jogodaeleicao.com/api/| JogoAPI
     Nginx -->|ambrosioai.site/api/| AmbrosioAPI
     Nginx -->|ambrosioai.site/mcp| AmbrosioMCP
     SSL -.->|volume mount| Nginx
@@ -73,8 +70,8 @@ flowchart TD
     classDef k8s fill:#0891b2,stroke:#0e7490,color:#fff
 
     class Nginx nginx
-    class MonexUp,PandoraVault,Bazzuca,ProxyPay,Fortuno,JogoEleicao,Ambrosio site
-    class MonexUpAPI,ProxyPayAPI,FortunoAPI,JogoAPI,AmbrosioAPI,AmbrosioMCP api
+    class MonexUp,PandoraVault,Bazzuca,ProxyPay,Fortuno,Ambrosio site
+    class MonexUpAPI,ProxyPayAPI,FortunoAPI,AmbrosioAPI,AmbrosioMCP api
     class RabbitMQ infra
     class SSL external
     class CF,Tunnel cloud

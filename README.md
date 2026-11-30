@@ -7,7 +7,7 @@
 
 ## Overview
 
-**emagine-deploy** is a Docker-based multi-site deployment system that serves 7 web applications through a single Nginx Alpine container with SSL termination and virtual hosting. Each site has its own domain, SSL certificate, and build pipeline. Built using **Nginx**, **Docker**, and **PowerShell** build scripts.
+**emagine-deploy** is a Docker-based multi-site deployment system that serves 6 web applications through a single Nginx Alpine container with SSL termination and virtual hosting. Each site has its own domain, SSL certificate, and build pipeline. Built using **Nginx**, **Docker**, and **PowerShell** build scripts.
 
 The only project with source code in this repository is **emagine-site** (the main Emagine portfolio), which runs on the **Kubernetes cluster** (`deploy/k8s/`), not in this Nginx. All other projects live in sibling repositories — the build scripts pull, build, and copy their outputs into the `builds/` directory.
 
@@ -19,13 +19,13 @@ SSL certificates are stored externally in a separate `emagine-secrets` repositor
 
 ## 🚀 Features
 
-- 🌐 **Multi-Domain Hosting** - Serves 7 domains from a single Nginx container
+- 🌐 **Multi-Domain Hosting** - Serves 6 domains from a single Nginx container
 - 🔒 **SSL/TLS Termination** - Per-domain SSL certificates with automatic HTTP→HTTPS redirect
 - 🐳 **Single-Container Deployment** - All sites bundled into one lightweight Nginx Alpine image
 - 🔄 **Automated Build Pipelines** - PowerShell scripts to build each project independently or all at once
 - 🛡️ **Cloudflare Origin Protection** - 80/443 restricted to Cloudflare IP ranges via `ufw-docker` + `ufw route` (applied automatically on every deploy)
 - 📦 **SPA Routing** - All server blocks use `try_files` for single-page application support
-- 🔀 **Reverse Proxy** - API routing (`/api/`) for the MonexUp, ProxyPay, Fortuno, Jogo da Eleição and Ambrosio backends
+- 🔀 **Reverse Proxy** - API routing (`/api/`) for the MonexUp, ProxyPay, Fortuno and Ambrosio backends
 - 🏷️ **Semantic Versioning** - GitVersion-based automatic tagging and release creation
 - 🚀 **Auto Deployment** - GitHub Actions deploys automatically on push to `main`
 - 💻 **Local Development** - Dedicated `docker-compose-local.yml` with no SSL dependency
@@ -71,7 +71,6 @@ emagine-deploy/
 │   ├── ambrosio/            # ambrosioai.site
 │   ├── bazzuca-media/       # bazzuca.media
 │   ├── fortuno/             # fortuno.online
-│   ├── jogodaeleicao/       # jogodaeleicao.com
 │   ├── monexup/             # monexup.com
 │   ├── pandoravault/        # pandoravault.com
 │   └── proxypay/            # proxypay.online
@@ -109,7 +108,6 @@ emagine-deploy/
 | **bazzuca.media** | Bazzuca Media | Docker / Nginx |
 | **proxypay.online** | ProxyPay (+ `/api/` → `proxypay-api`) | Docker / Nginx |
 | **fortuno.online** | Fortuno (+ `/api/` → `fortuno-api`) | Docker / Nginx |
-| **jogodaeleicao.com** | Jogo da Eleição (+ `/api/` → `jogoeleicao-api`) | Docker / Nginx |
 | **ambrosioai.site** | Ambrosio (+ `/api/` → `ambrosio-api`, MCP/OAuth → `ambrosio-mcp`) | Docker / Nginx |
 
 ### Ecosystem
@@ -123,7 +121,6 @@ All projects except emagine-site live in sibling repositories:
 | **Bazzuca Media** | `../Bazzuca/bazzuca-react` | `build-bazzucamedia.ps1` |
 | **ProxyPay** | `../ProxyPay/proxypay-react` | `build-proxypay.ps1` |
 | **Fortuno** | `../Fortuno/fortuno-app` | `build-fortuno.ps1` |
-| **Jogo da Eleição** | `../jogo-da-eleicao/frontend` | `build-jogodaeleicao.ps1` |
 | **Ambrosio** | `../ambrosio/frontend` | `build-ambrosio.ps1` (needs `VITE_GOOGLE_CLIENT_ID`) |
 
 ---
@@ -136,7 +133,7 @@ The following diagram illustrates the high-level architecture of **emagine-deplo
 
 The system is composed of three layers:
 
-- **Web Server** — A single Nginx Alpine container serves the static sites and proxies `/api/` requests to backend containers (`monexup-api`, `proxypay-api`, `fortuno-api`, `jogoeleicao-api`, `ambrosio-api`, `ambrosio-mcp`) on the shared `emagine-network`.
+- **Web Server** — A single Nginx Alpine container serves the static sites and proxies `/api/` requests to backend containers (`monexup-api`, `proxypay-api`, `fortuno-api`, `ambrosio-api`, `ambrosio-mcp`) on the shared `emagine-network`.
 - **Infrastructure Services** — Managed via `docker-compose-infra.yml`: RabbitMQ serves as a centralized message broker.
 - **Kubernetes** — emagine.com.br and Headlamp run on the DOKS cluster, reached through the Cloudflare Tunnel `emagine-k8s` (see [`deploy/k8s/README.md`](deploy/k8s/README.md)).
 - **External** — SSL certificates are stored outside the repository and mounted as a read-only volume.
@@ -279,7 +276,6 @@ Build individual projects or all at once using PowerShell:
 ./scripts/build-bazzucamedia.ps1  # Pulls from ../Bazzuca/bazzuca-react
 ./scripts/build-proxypay.ps1      # Pulls from ../ProxyPay/proxypay-react
 ./scripts/build-fortuno.ps1       # Pulls from ../Fortuno/fortuno-app
-./scripts/build-jogodaeleicao.ps1 # Pulls from ../jogo-da-eleicao/frontend
 ./scripts/build-ambrosio.ps1      # Pulls from ../ambrosio/frontend (needs VITE_GOOGLE_CLIENT_ID)
 
 # Build everything
@@ -336,7 +332,7 @@ For each domain in [`nginx.conf`](nginx.conf):
 - SSL/TLS encryption mode: **Full (strict)**
 - Origin certificate (`*.pem`) placed in `/root/emagine-secrets/SSL/` on the server
 
-The current `nginx.conf` already assumes these are in place for all 7 hosted domains.
+The current `nginx.conf` already assumes these are in place for all 6 hosted domains.
 
 #### Step 2 — Bootstrap (manual, one-off per server)
 

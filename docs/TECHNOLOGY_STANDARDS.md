@@ -446,7 +446,6 @@ docker-compose up -d --build --force-recreate  # Rebuild completo
 ./scripts/build-bazzucamedia.ps1  # ../Bazzuca/bazzuca-react
 ./scripts/build-proxypay.ps1      # ../ProxyPay/proxypay-react
 ./scripts/build-fortuno.ps1       # ../Fortuno/fortuno-app
-./scripts/build-jogodaeleicao.ps1 # ../jogo-da-eleicao/frontend
 ./scripts/build-ambrosio.ps1      # ../ambrosio/frontend
 ./scripts/build-all.ps1           # Todos os projetos
 ```

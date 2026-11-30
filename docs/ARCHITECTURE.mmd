@@ -22,7 +22,6 @@ graph TB
             BAZZUCA_UI["bazzuca.media<br/>Bazzuca Media"]
             PROXYPAY_UI["proxypay.online<br/>ProxyPay"]
             FORTUNO_UI["fortuno.online<br/>Fortuno"]
-            JOGO_UI["jogodaeleicao.com<br/>Jogo da Eleição"]
             AMBROSIO_UI["ambrosioai.site<br/>Ambrosio"]
         end
 
@@ -30,7 +29,6 @@ graph TB
             MONEXUP_API["monexup-api<br/>:80"]
             PROXYPAY_API["proxypay-api<br/>:80"]
             FORTUNO_API["fortuno-api<br/>:80"]
-            JOGO_API["jogoeleicao-api<br/>:80"]
             AMBROSIO_API["ambrosio-api<br/>:8080"]
             AMBROSIO_MCP["ambrosio-mcp<br/>:8080<br/>MCP + OAuth"]
         end
@@ -75,13 +73,11 @@ graph TB
     RP --> BAZZUCA_UI
     RP --> PROXYPAY_UI
     RP --> FORTUNO_UI
-    RP --> JOGO_UI
     RP --> AMBROSIO_UI
 
     RP -->|monexup.com/api/| MONEXUP_API
     RP -->|proxypay.online/api/| PROXYPAY_API
     RP -->|fortuno.online/api/| FORTUNO_API
-    RP -->|jogodaeleicao.com/api/| JOGO_API
     RP -->|ambrosioai.site/api/| AMBROSIO_API
     RP -->|ambrosioai.site/mcp, /auth/,<br/>/.well-known/oauth-*| AMBROSIO_MCP
 
@@ -102,8 +98,8 @@ graph TB
     classDef ci fill:#6b7280,stroke:#4b5563,color:#fff
 
     class SSL,RP nginx
-    class MONEXUP_API,PROXYPAY_API,FORTUNO_API,JOGO_API,AMBROSIO_API,AMBROSIO_MCP api
-    class MONEXUP_UI,PANDORA,BAZZUCA_UI,PROXYPAY_UI,FORTUNO_UI,JOGO_UI,AMBROSIO_UI static
+    class MONEXUP_API,PROXYPAY_API,FORTUNO_API,AMBROSIO_API,AMBROSIO_MCP api
+    class MONEXUP_UI,PANDORA,BAZZUCA_UI,PROXYPAY_UI,FORTUNO_UI,AMBROSIO_UI static
     class RMQ,AUTOHEAL,SECRETS data
     class EDGE,ACCESS,TUNNEL cloud
     class CFD,INGRESS,EMAGINE,HEADLAMP k8s
